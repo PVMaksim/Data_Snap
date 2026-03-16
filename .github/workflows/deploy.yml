@@ -1,0 +1,50 @@
+name: Деплой на VPS
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Сборка и пуш Docker-образа
+        run: |
+          echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
+          docker build -t ${{ secrets.DOCKER_USERNAME }}/video-summary-bot:latest .
+          docker push ${{ secrets.DOCKER_USERNAME }}/video-summary-bot:latest
+
+      - name: Деплой на VPS
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            cd /opt/video-summary-bot
+            
+            # Pull latest code
+            git pull origin main
+            
+            # Ensure .env exists
+            if [ ! -f .env ]; then
+              echo "Error: .env file not found on VPS"
+              exit 1
+            fi
+            
+            # Pull new images
+            docker-compose pull
+            
+            # Recreate containers
+            docker-compose up -d --remove-orphans
+            
+            # Cleanup old images
+            docker image prune -f
+            
+            # Show status
+            docker-compose ps
+            
+            # Show logs
+            docker-compose logs --tail=20
