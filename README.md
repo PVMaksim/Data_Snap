@@ -1,4 +1,4 @@
-# Video Summary Bot
+# Data_Snap
 
 Веб-сервис для автоматического пересказа YouTube-видео и загруженных видеофайлов. Простой аналог Google NotebookLM.
 
@@ -15,7 +15,7 @@
 ```bash
 # Клонировать репозиторий
 git clone <repository-url>
-cd video-summary-bot
+cd Data_Snap
 
 # Скопировать переменные окружения
 cp .env.example .env
@@ -32,7 +32,7 @@ docker-compose up --build
 ```bash
 # Выполняется автоматически через GitHub Actions при пуше в main
 # Вручную:
-ssh user@vps "cd /opt/video-summary-bot && docker-compose pull && docker-compose up -d"
+ssh user@vps "cd /opt/Data_Snap && docker-compose pull && docker-compose up -d"
 ```
 
 ## Переменные окружения
@@ -49,7 +49,7 @@ ssh user@vps "cd /opt/video-summary-bot && docker-compose pull && docker-compose
 
 ```
 ┌─────────────┐      ┌─────────────────────┐      ┌─────────────┐
-│ Пользователь│ ──→  │  Video Summary Bot  │ ──→  │   YouTube   │
+│ Пользователь│ ──→  │      Data_Snap      │ ──→  │   YouTube   │
 └─────────────┘      └─────────────────────┘      └─────────────┘
                               │
                               ↓
